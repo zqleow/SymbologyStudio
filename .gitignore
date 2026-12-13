@@ -1,0 +1,21 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Python
+.venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Local data and secrets
+backend/data/
+.env
+
+# Local tooling
+.claude/
+
+# Assignment brief (not ours to publish)
+docs/assignment/

@@ -1,0 +1,34 @@
+{
+  "name": "symbology-studio-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "gen:api": "openapi-typescript openapi.json -o src/api/schema.d.ts",
+    "export:api": "cd ../backend && uv run python -m app.export_openapi ../frontend/openapi.json",
+    "sync:api": "pnpm export:api && pnpm gen:api"
+  },
+  "dependencies": {
+    "@arcgis/core": "^5.1.15",
+    "@arcgis/map-components": "^5.1.15",
+    "@arcgis/map-components-react": "^5.1.15",
+    "openapi-fetch": "^0.17.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4",
+    "vitest": "^2.1.9"
+  },
+  "packageManager": "pnpm@9.15.9"
+}
